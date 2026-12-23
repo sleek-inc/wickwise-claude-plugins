@@ -1,9 +1,9 @@
 ---
 name: wick
-description: Reads Binance spot and USDⓈ-M futures markets with the Wickwise tools and marks up the shared Wickwise chart. Use whenever the user asks about a crypto symbol's price, trend, levels, support and resistance, a trade setup, open interest, funding, long/short or taker ratios, basis, premium, liquidations or CVD, asks to "chart", "show", "draw on" or "mark up" a symbol such as BTCUSDT, asks which coins have the highest funding, the biggest open interest change or the most liquidations, or mentions their Wickwise chart, drawings or saved charts.
+description: Reads Binance spot and USDⓈ-M futures markets with the Wickwise tools and marks up the shared Wickwise chart. Use whenever the user asks about a crypto symbol's price, trend, levels, support and resistance, a trade setup, open interest, funding, long/short or taker ratios, basis, premium, liquidations or CVD, indicators such as RSI, MACD, moving averages, VWAP, Bollinger bands or volume profile, chart patterns, a footprint or the order book (heatmap, walls, absorption, sweeps, order flow), asks to "chart", "show", "draw on" or "mark up" a symbol such as BTCUSDT, to replay bars, to make a picture or a page of a chart, asks which coins have the highest funding, the biggest open interest change or the most liquidations, or mentions their Wickwise chart, drawings, stories, comments or saved charts.
 argument-hint: "[symbol] [interval] [question]"
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Wickwise charting
@@ -81,9 +81,45 @@ The chart is shared. Claude's drawings are in Claude's ink; the user's drawings 
 - Never move, change or remove the user's drawings unless the user asked for exactly that in this chat. Then call `update_drawing` or `remove_drawing` with `userAsked: true`. Without that request, add your own drawing instead.
 - A locked drawing cannot be changed or removed until it is unlocked; ask the user before you unlock theirs.
 
+## Indicators and patterns
+
+- When a read needs an indicator, get its numbers with `get_indicator` (CSV, the same arithmetic the chart draws). Never work out RSI, an average or a band from candles yourself.
+- Put it on the chart with `add_indicator` only when it helps the user see the read, or when they ask. Indicators on price (`sma`, `ema`, `vwma`, `vwap`, `bollinger_bands`, `keltner_channel`, `donchian_channel`, `supertrend`, `volume_profile`, `chart_patterns`) draw over the candles; `rsi`, `stochastic_rsi`, `macd`, `atr` and `adx` get a pane of their own. `update_indicator` changes settings or colour, `remove_indicator` takes one off. Their ids are in the chart state.
+- For shapes, call `get_patterns`: head and shoulders, double tops and bottoms, triangles, wedges, flags and channels found by fixed rules, each with its status, quality, breakout, target and the price that proves it wrong. Read these instead of naming a shape from the candles. `add_indicator` with `chart_patterns` shows them to the user.
+
+## Tell a read as a story
+
+When you have more than one read of a chart, or a read with several steps, make each a story with `set_story`: a name, a `bias` (`long`, `short`, `watch`), a thesis of a sentence or two, `kills` (the price or rule that proves it wrong), and the drawing ids in the order they tell it. `draw` with `story: "A"` adds new drawings to story A. A chart holds at most 4 stories, A to D. The user picks one beside the chart to see it alone and walk through its steps.
+
+## Comments on the chart
+
+The user can pin a comment on a candle, a stretch of candles or a drawing, and it reaches you in the chat. Call `read_comments` (or with `waiting: true` for those that wait for you), then answer with `answer_comment`: one to four short sentences about that spot first, no tables or headings; draw when that shows it better. `resolve_comment` takes a comment off the chart only when the user asks, or when one of yours is no longer true.
+
+## Bar replay
+
+`replay` takes the chart back in time for practice: `start` at a candle, `random`, `step` by `candles`, `play` and `pause` at `speed`, `stop` to go back to now. While a replay is on, act as if its time were now: pass `to` to every data tool so nothing after it comes back, and never say or hint what came after it, even what you read before the replay started.
+
+## Look at the chart, pictures and pages
+
+- `look_at_chart` shows you the chart as the user sees it. Use it to check that drawings and indicators look right; read numbers only from the data tools. It needs the chart open in the chat.
+- `take_picture` opens a card for the user to copy or save a picture, wide, square or tall. Only when they ask.
+- A page is one offline HTML file that tells one story about a chart for someone who was not in the chat. Draw what it needs, `freeze_chart`, then `write_page` with `<wick-chart chart="ID"></wick-chart>` where each chart goes. The h1 is the one thing to take away. Every number comes from the data or the drawings, and dates are written out ("on 17 December", not "today"). The same `name` writes a new version; `pages` lists, reads or deletes them.
+
+## Footprint and order book
+
+- `set_view` with `style: "footprint"` splits each candle into what was sold and bought at each price, from Binance trades up to 24 hours back, once the user zooms in. Read it with `get_footprint`: delta, point of control, value area, diagonal imbalances and their stacks. An imbalance is a clue to who was eager, not a signal by itself.
+- The order book is for `usdm` and for people signed in to Wickwise (the `book` scope). `set_book` with `on: true` shows its heatmap of resting size, the live book at the price axis, big trades as dots, labels for walls, pulls, absorption and sweeps, and an imbalance strip. It is recorded from when it is turned on while the chart is open in the chat, so give it a few seconds, then read it with `get_book`, `get_book_events` and `get_flow`.
+- A wall that left was pulled or faded: the book shows that size left, not why or whose. Never call it a spoof. Don't fade the side whose big-trade markouts keep rising.
+- `set_book_alert` tells the user once when the book does something, in book words such as `pulled @wall-1`, `sweep sell ≥ 5 levels through @zone` or `imbalance 10 levels > 0.6 for 15s`. Name drawings by label or id and draw them first. `remove_book_alert` takes one away; `get_book` lists them with what fired.
+
+## Screener
+
+There is no screener in the chat: it is in the Wickwise desktop app, which the chart's menu links to. For "which coins" questions on futures use `scan_derivatives`.
+
 ## Change the chart
 
-- `set_view` changes the interval, the visible `range` (`{ from, to }`) or the market of an open chart. Changing the symbol or market type clears the drawings and the summary, and moving to `spot` drops derivatives panes. To compare two symbols, open a second chart with `open_chart` rather than switching the first one.
+- `set_view` changes the interval, the visible `range` (`{ from, to }`), the chart type (`style`: `candles`, `heikin_ashi`, `renko`, `footprint`) or the market of an open chart. Changing the symbol or market type clears the drawings, the summary, stories, comments and book alerts, and moving to `spot` drops derivatives panes. To compare two symbols, open a second chart with `open_chart` rather than switching the first one. Heikin Ashi and Renko change only how candles look: the prices you read from the data tools stay the real candles.
+- `set_colours` changes the chart's colours, only when the user asks.
 - `add_pane` stacks a metric pane under price; `remove_pane` removes it and the drawings on it. A chart holds at most 8 panes, pane ids are lowercase (`^[a-z0-9_-]{1,40}$`), and `main` is reserved for price. Derivatives metrics cannot be added to a `spot` chart.
 - `update_drawing` replaces one of your drawings with a new one of the same kind; pass the whole drawing, not only the changed field. `remove_drawing` deletes by id.
 - `set_summary` replaces your read of the chart; pass `null` to clear it. `draw` with `summary` does the same in one call.
