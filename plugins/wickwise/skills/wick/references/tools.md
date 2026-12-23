@@ -28,7 +28,7 @@ Note that `get_series` names the market type `market` inside `key`, while the ot
 | Metric | Markets | Notes |
 | --- | --- | --- |
 | `volume` | spot, usdm | From candles |
-| `cvd` | spot, usdm | Cumulative volume delta, from Wickwise's recorder |
+| `cvd` | spot, usdm | Cumulative volume delta from the candles' taker buy volume, counted from 0 at the first bar of the window, any interval |
 | `open_interest`, `open_interest_value` | usdm | Contracts and USD value. Statistics: `5m` to `1d`, last ~30 days |
 | `long_short_account_ratio` | usdm | All accounts. Statistics: `5m` to `1d`, last ~30 days |
 | `top_long_short_account_ratio`, `top_long_short_position_ratio` | usdm | Top traders by accounts and by positions. Statistics |

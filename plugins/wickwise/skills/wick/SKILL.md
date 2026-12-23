@@ -111,6 +111,7 @@ Without `symbols` it scans the first 30 trading symbols that Binance lists, not 
 
 - An empty series is a real answer: say that Wickwise returned no data for that metric, market and window, and do not fill the gap with an estimate. Check the usual causes first: a statistics metric older than about 30 days, a statistics metric on an unsupported interval, a derivatives metric on `spot`.
 - `predicted_funding` returns only the current predicted rate, as one point.
+- `cvd` counts from 0 at the first bar of the window you asked for, so read its slope and changes, not its level, and do not compare levels across different windows.
 - On an error, read the message, fix the arguments it names, and retry once. Do not retry the same failing call.
 
 ## Examples
