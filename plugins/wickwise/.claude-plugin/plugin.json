@@ -1,0 +1,11 @@
+{
+  "name": "wickwise",
+  "version": "0.1.0",
+  "description": "Binance spot and USDⓈ-M futures market data, derivatives data (open interest, funding, long/short and taker ratios, basis, liquidations, CVD) and an interactive chart that Claude and you both draw on. Bundles the Wickwise MCP server and a skill that directs how Claude uses it.",
+  "author": {
+    "name": "sleek-inc"
+  },
+  "homepage": "https://app.trywickwise.com",
+  "repository": "https://github.com/sleek-inc/wickwise-claude-plugins",
+  "keywords": ["wickwise", "trading", "charting", "crypto", "binance", "derivatives", "mcp"]
+}
