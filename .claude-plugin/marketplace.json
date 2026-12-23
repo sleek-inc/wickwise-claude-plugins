@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wickwise",
+  "description": "Claude plugins for Wickwise, AI powered charting for Binance spot and USDⓈ-M futures",
+  "owner": {
+    "name": "sleek-inc"
+  },
+  "plugins": [
+    {
+      "name": "wickwise",
+      "source": "./plugins/wickwise",
+      "description": "Wickwise market data and the shared Wickwise chart, with a skill that guides Claude through reading the market and marking up the chart",
+      "category": "finance"
+    }
+  ]
+}

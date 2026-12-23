@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wickwise": {
+      "type": "http",
+      "url": "https://app.trywickwise.com/mcp"
+    }
+  }
+}
