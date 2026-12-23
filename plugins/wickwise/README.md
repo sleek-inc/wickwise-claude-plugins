@@ -18,7 +18,7 @@ In Claude Desktop: **Plugins**, **Add marketplace**, **GitHub repo**,
 | Component | What it does |
 | --- | --- |
 | MCP server `wickwise` | Connects Claude to `https://app.trywickwise.com/mcp` over streamable HTTP |
-| Skill `charting` | Tells Claude how to use the Wickwise tools: picking the market and interval, opening the chart, drawing levels with short labels and an explanation, respecting your drawings, scanning futures, saving charts |
+| Skill `/wick` | Tells Claude how to use the Wickwise tools: picking the market and interval, opening the chart, drawing levels with short labels and an explanation, respecting your drawings, scanning futures, saving charts |
 
 ## Tools
 
@@ -30,7 +30,7 @@ Chart: `open_chart`, `draw`, `set_summary`, `update_drawing`, `remove_drawing`, 
 
 Account: `save_chart`, `list_saved_charts`.
 
-See [`skills/charting/references/tools.md`](skills/charting/references/tools.md) for every
+See [`skills/wick/references/tools.md`](skills/wick/references/tools.md) for every
 argument and limit.
 
 ## Sign-in
@@ -40,6 +40,10 @@ later chat (`save_chart`, `list_saved_charts`) needs a Wickwise account; the fir
 to sign in through Wickwise's OAuth page. No environment variables or API keys are needed.
 
 ## Try it
+
+Type `/wick` with a symbol or question, or just ask; Claude also uses the skill on its own for market questions.
+
+- "/wick SOL 4h"
 
 - "What's going on with BTC on the 4h?"
 - "Which perps have the most negative funding right now?"

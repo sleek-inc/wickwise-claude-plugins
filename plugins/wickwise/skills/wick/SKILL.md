@@ -1,6 +1,7 @@
 ---
-name: charting
+name: wick
 description: Reads Binance spot and USDⓈ-M futures markets with the Wickwise tools and marks up the shared Wickwise chart. Use whenever the user asks about a crypto symbol's price, trend, levels, support and resistance, a trade setup, open interest, funding, long/short or taker ratios, basis, premium, liquidations or CVD, asks to "chart", "show", "draw on" or "mark up" a symbol such as BTCUSDT, asks which coins have the highest funding, the biggest open interest change or the most liquidations, or mentions their Wickwise chart, drawings or saved charts.
+argument-hint: "[symbol] [interval] [question]"
 metadata:
   version: 0.1.0
 ---
@@ -8,6 +9,8 @@ metadata:
 # Wickwise charting
 
 Wickwise gives Claude live Binance market data and an interactive chart that Claude and the user both draw on. Answer market questions from the data the tools return, and show the answer on the Wickwise chart instead of drawing a chart yourself.
+
+When the user invokes `/wick` with arguments, e.g. `/wick SOL 4h` or `/wick which perps have the most negative funding`, treat them as the question: a symbol, an interval and what to look at, in any order. With no arguments, ask which symbol or question to look at, unless the conversation already names one.
 
 The tools come from the `wickwise` MCP server bundled with this plugin. Full argument shapes and limits are in `references/tools.md`; read it before a call whose arguments are unclear.
 

@@ -5,7 +5,7 @@ and USDⓈ-M futures. This repository is a plugin marketplace with one plugin to
 
 | Plugin | What it does |
 | --- | --- |
-| [`wickwise`](plugins/wickwise) | The Wickwise MCP server (`https://app.trywickwise.com/mcp`) plus a `charting` skill that directs how Claude uses its tools |
+| [`wickwise`](plugins/wickwise) | The Wickwise MCP server (`https://app.trywickwise.com/mcp`) plus a `/wick` skill that directs how Claude uses its tools |
 
 ## Install
 
@@ -32,8 +32,8 @@ or from a shell: `claude plugin install wickwise --marketplace sleek-inc/wickwis
 plugins/wickwise/
   .claude-plugin/plugin.json        the plugin manifest
   .mcp.json                         the Wickwise MCP server
-  skills/charting/SKILL.md          how Claude uses the tools
-  skills/charting/references/       every tool, argument and limit
+  skills/wick/SKILL.md          how Claude uses the tools
+  skills/wick/references/       every tool, argument and limit
 scripts/package.sh                  zips a plugin into dist/<name>.plugin
 ```
 
