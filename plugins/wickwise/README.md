@@ -50,3 +50,7 @@ Type `/wick` with a symbol or question, or just ask; Claude also uses the skill 
 - "Open ETHUSDT with open interest and funding panes and mark the key levels."
 - "Check the trendline I drew on SOL."
 - "Save this chart."
+
+## License
+
+[MIT](LICENSE)

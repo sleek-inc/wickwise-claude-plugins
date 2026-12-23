@@ -43,3 +43,7 @@ scripts/package.sh                  zips a plugin into dist/<name>.plugin
 claude plugin validate .
 claude plugin validate plugins/wickwise
 ```
+
+## License
+
+[MIT](LICENSE)
