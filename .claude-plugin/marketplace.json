@@ -3,7 +3,7 @@
   "name": "wickwise",
   "description": "Claude plugins for Wickwise, AI powered charting for Binance spot and USDⓈ-M futures",
   "owner": {
-    "name": "sleek-inc"
+    "name": "Batista Harahap and Kresna Hendri"
   },
   "plugins": [
     {
