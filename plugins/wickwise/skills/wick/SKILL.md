@@ -120,7 +120,7 @@ There is no screener in the chat: it is in the Wickwise desktop app, which the c
 
 - `set_view` changes the interval, the visible `range` (`{ from, to }`), the chart type (`style`: `candles`, `heikin_ashi`, `renko`, `footprint`) or the market of an open chart. Changing the symbol or market type clears the drawings, the summary, stories, comments and book alerts, and moving to `spot` drops derivatives panes. To compare two symbols, open a second chart with `open_chart` rather than switching the first one. Heikin Ashi and Renko change only how candles look: the prices you read from the data tools stay the real candles.
 - `set_colours` changes the chart's colours, only when the user asks.
-- `add_pane` stacks a metric pane under price; `remove_pane` removes it and the drawings on it. A chart holds at most 8 panes, pane ids are lowercase (`^[a-z0-9_-]{1,40}$`), and `main` is reserved for price. Derivatives metrics cannot be added to a `spot` chart.
+- `add_pane` stacks a metric pane under price; `remove_pane` removes it and the drawings on it. A chart holds at most 8 panes, pane ids are 1 to 40 lowercase letters, digits, `_` or `-`, and `main` is reserved for price. Derivatives metrics cannot be added to a `spot` chart.
 - `update_drawing` replaces one of your drawings with a new one of the same kind; pass the whole drawing, not only the changed field. `remove_drawing` deletes by id.
 - `set_summary` replaces your read of the chart; pass `null` to clear it. `draw` with `summary` does the same in one call.
 - Every chart tool returns the full chart state, so you do not need to call `snapshot_chart` after your own edits.
