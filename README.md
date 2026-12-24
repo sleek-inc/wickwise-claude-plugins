@@ -7,6 +7,8 @@ and USDⓈ-M futures. This repository is a plugin marketplace with one plugin to
 | --- | --- |
 | [`wickwise`](plugins/wickwise) | The Wickwise MCP server (`https://app.trywickwise.com/mcp`) plus a `/wick` skill that directs how Claude uses its tools |
 
+Privacy Policy: https://trywickwise.com/privacy-policy
+
 ## Install
 
 ### Claude Desktop
