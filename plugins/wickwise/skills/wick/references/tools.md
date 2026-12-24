@@ -4,7 +4,7 @@ The `wickwise` MCP server at `https://app.trywickwise.com/mcp` offers these 42 t
 
 Shared shapes:
 
-- **Market**: `{ "venue": "binance", "type": "spot" | "usdm", "symbol": "BTCUSDT" }`. The symbol matches `^[A-Z0-9]{2,30}$`.
+- **Market**: `{ "venue": "binance", "type": "spot" | "usdm", "symbol": "BTCUSDT" }`. The symbol is 2 to 30 uppercase letters or digits.
 - **Interval**: `1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w 1M`.
 - **Time**: unix seconds, integers.
 - **chartId**: the string `open_chart` returned, 1 to 64 characters.
@@ -64,7 +64,7 @@ Every chart tool that changes the chart returns the full chart state. A chart ho
 
 `{ "id": "oi", "metric": "open_interest", "interval": "1h", "height": 1 }`
 
-- `id`: `^[a-z0-9_-]{1,40}$`, unique on the chart, not `main` (the price pane).
+- `id`: 1 to 40 lowercase letters, digits, `_` or `-`, unique on the chart, not `main` (the price pane).
 - `metric`: any metric in the table above.
 - `interval` (optional): the pane's own interval; defaults to the chart's. Use it to keep a statistics metric on `5m` to `1d` while price shows another interval.
 - `height` (optional): relative height, above 0 and at most 10, default 1. The price pane is 3.
