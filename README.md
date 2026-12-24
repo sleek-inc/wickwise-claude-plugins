@@ -46,6 +46,11 @@ claude plugin validate .
 claude plugin validate plugins/wickwise
 ```
 
+## Links
+
+- Website: [trywickwise.com](https://trywickwise.com)
+- Wickwise on X: [x.com/trywickwise](https://x.com/trywickwise)
+
 ## License
 
 [MIT](LICENSE)

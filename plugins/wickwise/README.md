@@ -67,6 +67,11 @@ Type `/wick` with a symbol or question, or just ask; Claude also uses the skill 
 - "Make a page of this setup I can send to a friend."
 - "Save this chart."
 
+## Links
+
+- Website: [trywickwise.com](https://trywickwise.com)
+- Wickwise on X: [x.com/trywickwise](https://x.com/trywickwise)
+
 ## Privacy
 
 The plugin sends your requests to the Wickwise MCP server at `https://app.trywickwise.com/mcp`. How Wickwise handles your data is in the [Privacy Policy](https://trywickwise.com/privacy-policy).
