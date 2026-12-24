@@ -151,7 +151,7 @@ A chart has at most one `volume_profile` and one `chart_patterns`.
 
 | Tool | Arguments | Notes |
 | --- | --- | --- |
-| `replay` | `chartId`, `action` (`start`, `random`, `step`, `play`, `pause`, `stop`), optional `at` (for `start`), `candles` (-500 to 500, for `step`), `speed` (1, 3 or 10, for `play`) | While a replay is on, read market data only up to its time (pass `to`) and never say what came after |
+| `replay` | `chartId`, `action` (`start`, `random`, `step`, `play`, `pause`, `stop`), optional `at` (for `start`), `candles` (-500 to 500, for `step`), `speed` (1, 3 or 10, for `play`) | While a replay is on, read market data only up to its time (set `to`) and never say what came after |
 
 ## Pictures and pages
 
