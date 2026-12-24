@@ -101,7 +101,7 @@ Example:
   "drawings": [
     { "kind": "hline", "price": 98420, "label": "Range high 98.4k", "detail": "Rejected three times since 18 Dec." },
     { "kind": "zone", "top": 95200, "bottom": 94100, "from": 1797800400, "label": "Demand 94.1-95.2k", "detail": "Each dip into this band was bought within two bars." },
-    { "kind": "hline", "pane": "oi", "price": 4940000000, "label": "OI floor $4.94B", "detail": "Open interest has not closed below this since the flush." }
+    { "kind": "hline", "pane": "oi", "price": 4940000000, "label": "OI floor 4.94B", "detail": "Open interest has not closed below this since the flush." }
   ],
   "summary": "BTC is ranging between 94.1k and 98.4k while open interest rebuilds from its floor."
 }

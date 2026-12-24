@@ -49,7 +49,7 @@ argument and limit.
 No account is needed for market data and the chart. Saving drawings to come back to them in a
 later chat (`save_chart`, `list_saved_charts`) and the order book (`set_book` and its reads and
 alerts) need a Wickwise account; the first such call asks you to sign in through Wickwise's
-OAuth page. No environment variables or API keys are needed.
+OAuth page. The plugin asks for nothing else and reads nothing from your computer.
 
 ## Try it
 
@@ -66,6 +66,15 @@ Type `/wick` with a symbol or question, or just ask; Claude also uses the skill 
 - "Turn on the order book for BTC and tell me where the walls are."
 - "Make a page of this setup I can send to a friend."
 - "Save this chart."
+
+## Links
+
+- Website: [trywickwise.com](https://trywickwise.com)
+- Wickwise on X: [x.com/trywickwise](https://x.com/trywickwise)
+
+## Privacy
+
+The plugin sends your requests to the Wickwise MCP server at `https://app.trywickwise.com/mcp`. How Wickwise handles your data is in the [Privacy Policy](https://trywickwise.com/privacy-policy).
 
 ## License
 

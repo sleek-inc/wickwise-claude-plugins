@@ -66,7 +66,7 @@ Drawing kinds, all coordinates in unix seconds and prices (or the pane's values)
 | `note` | A callout at a point; its first line is the chip | `at` (`{ time, price }`), `text` |
 
 - Anchor every drawing on data you fetched: candle open times from `get_candles` and their highs, lows or closes, or a series point's time and value. Do not place a level at a round number unless the data shows it.
-- Keep `label` short, under about 32 characters, e.g. `"Range high 98.4k"` or `"OI floor $4.94B"`. Each labelled drawing shows as a numbered chip.
+- Keep `label` short, under about 32 characters, e.g. `"Range high 98.4k"` or `"OI floor 4.94B"`. Each labelled drawing shows as a numbered chip.
 - Put the why in `detail`, one or two sentences, e.g. "Three rejections on 18 to 20 Dec; a close above flips it to support."
 - Draw on a metric pane by setting `pane` to that pane's id; leave `pane` out for the price pane (`main`).
 - Draw a few meaningful marks, typically 2 to 8, rather than every level you can find.
