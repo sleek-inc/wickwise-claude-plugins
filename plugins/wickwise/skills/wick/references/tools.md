@@ -159,8 +159,10 @@ A chart has at most one `volume_profile` and one `chart_patterns`.
 | --- | --- | --- |
 | `take_picture` | `chartId`, optional `shape` (`wide`, `square`, `tall`), `mark` (true) | Opens a card for the user to copy or save a picture. Only when they ask |
 | `freeze_chart` | `chartId`, optional `intervals` (4 at most) | Keeps the chart as it is now for a page; returns its id and drawing numbers |
-| `write_page` | `chartId`, `name` (lowercase-with-hyphens), `title` (120), `html`, optional `css`, `mark` | One offline HTML file with frozen charts (`<wick-chart chart="ID"></wick-chart>`, `<wick-size chart="ID"></wick-size>`, `data-step="N"`). No scripts, images or anything loaded. The same `name` makes a new version |
+| `write_page` | `chartId`, `name` (lowercase-with-hyphens), `title` (120), `html`, optional `css`, `mark` | One offline HTML file with frozen charts (`<wick-chart chart="ID"></wick-chart>`, `<wick-size chart="ID"></wick-size>`, `<wick-signals chart="ID"></wick-signals>`, `<wick-marks chart="ID"></wick-marks>`, `data-step="N"`). No scripts, images or anything loaded. The same `name` makes a new version |
 | `pages` | `chartId`, `action` (`list`, `read`, `delete`), `name` for `read` and `delete` | The pages written of this chart |
+| `host_page` | `chartId`, `name` (as `write_page` took it) | Hosts the page at a link of its own on Wickwise, made by the chart in the chat. Starts private; the user changes that on the page. Only when the user asks |
+| `hosted_pages` | none | The user's hosted pages: name, title, link, public or not, version |
 
 ## Footprint and order book
 
@@ -183,4 +185,4 @@ The order book exists only on `usdm`, live from Binance while the chart is open 
 | `save_chart` | `chartId` | Saves the chart's drawings for its market to the user's Wickwise account |
 | `list_saved_charts` | none | Markets with saved drawings and how many |
 
-Both need the `playbook` scope. The order book tools (`set_book`, `get_book`, `get_book_events`, `get_flow`, `set_book_alert`, `remove_book_alert`) need the `book` scope. Without a Wickwise sign-in the server answers with a sign-in challenge, and the client offers the user a Wickwise sign-in. Every other tool works without an account.
+Both need the `playbook` scope. `host_page` and `hosted_pages` need the `pages` scope, and are there only where Wickwise hosts pages. The order book tools (`set_book`, `get_book`, `get_book_events`, `get_flow`, `set_book_alert`, `remove_book_alert`) need the `book` scope. Without a Wickwise sign-in the server answers with a sign-in challenge, and the client offers the user a Wickwise sign-in. Every other tool works without an account.
