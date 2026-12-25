@@ -159,9 +159,9 @@ A chart has at most one `volume_profile` and one `chart_patterns`.
 | --- | --- | --- |
 | `take_picture` | `chartId`, optional `shape` (`wide`, `square`, `tall`), `mark` (true) | Opens a card for the user to copy or save a picture. Only when they ask |
 | `freeze_chart` | `chartId`, optional `intervals` (4 at most) | Keeps the chart as it is now for a page; returns its id and drawing numbers |
-| `write_page` | `chartId`, `name` (lowercase-with-hyphens), `title` (120), `html`, optional `css`, `mark` | One offline HTML file with frozen charts (`<wick-chart chart="ID"></wick-chart>`, `<wick-size chart="ID"></wick-size>`, `<wick-signals chart="ID"></wick-signals>`, `<wick-marks chart="ID"></wick-marks>`, `data-step="N"`). No scripts, images or anything loaded. The same `name` makes a new version |
+| `write_page` | `chartId`, `name` (lowercase-with-hyphens), `title` (120), `html`, optional `css`, `mark` | A page with frozen charts (`<wick-chart chart="ID"></wick-chart>`, `<wick-size chart="ID"></wick-size>`, `<wick-signals chart="ID"></wick-signals>`, `<wick-marks chart="ID"></wick-marks>`, `data-step="N"`). No scripts, images or anything loaded. The same `name` makes a new version, at the same link. Where Wickwise hosts pages, the page is hosted at a link of its own, private to the user: signed in, it answers with the link; signed out, it says to call `host_page` |
 | `pages` | `chartId`, `action` (`list`, `read`, `delete`), `name` for `read` and `delete` | The pages written of this chart |
-| `host_page` | `chartId`, `name` (as `write_page` took it) | Hosts the page at a link of its own on Wickwise, made by the chart in the chat. Starts private; the user changes that on the page. Only when the user asks |
+| `host_page` | `chartId`, `name` (as `write_page` took it) | Hosts the page at its link on Wickwise, made by the chart in the chat; asks the user to sign in first. Call it when `write_page` says so. Starts private; the user changes that on the page |
 | `hosted_pages` | none | The user's hosted pages: name, title, link, public or not, version |
 
 ## Footprint and order book
