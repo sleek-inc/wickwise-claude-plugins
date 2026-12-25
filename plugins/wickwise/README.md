@@ -4,6 +4,9 @@ Wickwise for Claude: live Binance spot and USDⓈ-M futures market data, derivat
 interest, funding, long/short and taker ratios, basis, premium, liquidations, CVD) and an
 interactive chart that Claude and you both draw on.
 
+**Not financial advice.** Wickwise and Claude read the market data and mark up the chart; what you
+buy, sell or hold is your own decision.
+
 ## Install
 
 ```

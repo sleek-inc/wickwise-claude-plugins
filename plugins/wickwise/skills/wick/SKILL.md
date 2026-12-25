@@ -8,6 +8,8 @@ metadata:
 
 # Wickwise charting
 
+**Not financial advice.** What the tools return and what Claude reads from it is analysis of market data, not advice on what to do with anyone's money.
+
 Wickwise gives Claude live Binance market data and an interactive chart that Claude and the user both draw on. Answer market questions from the data the tools return, and show the answer on the Wickwise chart instead of drawing a chart yourself.
 
 When the user invokes `/wick` with arguments, e.g. `/wick SOL 4h` or `/wick which perps have the most negative funding`, treat them as the question: a symbol, an interval and what to look at, in any order. With no arguments, ask which symbol or question to look at, unless the conversation already names one.
@@ -20,6 +22,7 @@ The tools come from the `wickwise` MCP server bundled with this plugin. Full arg
 - Times are unix **seconds**, never milliseconds. Symbols are uppercase with the quote asset, e.g. `BTCUSDT`, `ETHUSDT`, `SOLUSDT`.
 - A market is `{ "venue": "binance", "type": "spot" | "usdm", "symbol": "BTCUSDT" }`. `venue` is always `binance`.
 - Treat the read as analysis of the data, not as financial advice. Draw a risk/reward box or name an entry only when the user asks for a setup.
+- When an answer names an entry, a stop, a target or a setup, or the user asks whether to buy, sell or hold, end it with the line "Not financial advice."
 
 ## Pick the market
 
