@@ -1,11 +1,12 @@
 {
   "name": "wickwise",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Binance spot and USDⓈ-M futures market data, derivatives data (open interest, funding, long/short and taker ratios, basis, liquidations, CVD) and an interactive chart that Claude and you both draw on, with indicators, patterns, stories, comments, bar replay, pictures, pages, a footprint and the order book. Bundles the Wickwise MCP server and a skill that directs how Claude uses it. Not financial advice.",
   "author": {
     "name": "Batista Harahap and Kresna Hendri"
   },
   "homepage": "https://trywickwise.com",
+  "privacyPolicyUrl": "https://trywickwise.com/privacy-policy",
   "repository": "https://github.com/sleek-inc/wickwise-claude-plugins",
   "license": "MIT",
   "keywords": [

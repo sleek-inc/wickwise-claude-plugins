@@ -7,20 +7,11 @@ interactive chart that Claude and you both draw on.
 **Not financial advice.** Wickwise and Claude read the market data and mark up the chart; what you
 buy, sell or hold is your own decision.
 
-## Install
-
-```
-/plugin install wickwise --marketplace sleek-inc/wickwise-claude-plugins
-```
-
-In Claude Desktop: **Plugins**, **Add marketplace**, **GitHub repo**,
-`sleek-inc/wickwise-claude-plugins`, then install **wickwise**.
-
 ## What it adds
 
 | Component | What it does |
 | --- | --- |
-| MCP server `wickwise` | Connects Claude to `https://app.trywickwise.com/mcp` over streamable HTTP |
+| MCP server `wickwise` | Connects Claude to the Wickwise MCP server over streamable HTTP |
 | Skill `/wick` | Tells Claude how to use the Wickwise tools: picking the market and interval, opening the chart, drawing levels with short labels and an explanation, respecting your drawings, indicators and patterns, stories, comments, bar replay, pictures and pages, the footprint and the order book, scanning futures, saving charts |
 
 ## Tools
@@ -45,8 +36,7 @@ Footprint and order book: `get_footprint`, `set_book`, `get_book`, `get_book_eve
 
 Account: `save_chart`, `list_saved_charts`.
 
-See [`skills/wick/references/tools.md`](skills/wick/references/tools.md) for every
-argument and limit.
+The skill's tools reference lists every argument and limit.
 
 ## Sign-in
 
@@ -71,15 +61,10 @@ Type `/wick` with a symbol or question, or just ask; Claude also uses the skill 
 - "Make a page of this setup I can send to a friend."
 - "Save this chart."
 
-## Links
-
-- Website: [trywickwise.com](https://trywickwise.com)
-- Wickwise on X: [x.com/trywickwise](https://x.com/trywickwise)
-
 ## Privacy
 
-The plugin sends your requests to the Wickwise MCP server at `https://app.trywickwise.com/mcp`. How Wickwise handles your data is in the [Privacy Policy](https://trywickwise.com/privacy-policy).
+The plugin sends your requests to the Wickwise MCP server. How Wickwise handles your data is in the Privacy Policy linked from this listing.
 
 ## License
 
-[MIT](LICENSE)
+MIT, in the LICENSE file.

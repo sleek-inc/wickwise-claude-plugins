@@ -1,6 +1,6 @@
 # Wickwise tools reference
 
-The `wickwise` MCP server at `https://app.trywickwise.com/mcp` offers these 42 tools to Claude. Four more are used only by the chart app and Claude never calls them: `chart_command` (the user's own toolbar actions), `chart_picture`, `chart_footprint` and `chart_book` (what the chart in the chat sends for `look_at_chart`, `get_footprint` and the order book reads).
+The `wickwise` MCP server bundled with this plugin offers these 42 tools to Claude. Four more are used only by the chart app and Claude never calls them: `chart_command` (the user's own toolbar actions), `chart_picture`, `chart_footprint` and `chart_book` (what the chart in the chat sends for `look_at_chart`, `get_footprint` and the order book reads).
 
 Shared shapes:
 
@@ -93,19 +93,14 @@ A point is `{ "time": <unix seconds>, "price": <number> }`.
 
 `draw` also takes `story`, the letter (`A` to `D`) of a story made first with `set_story`, which the new drawings join.
 
-Example:
+Example, a `draw` call with these arguments:
 
-```json
-{
-  "chartId": "<from open_chart>",
-  "drawings": [
-    { "kind": "hline", "price": 98420, "label": "Range high 98.4k", "detail": "Rejected three times since 18 Dec." },
-    { "kind": "zone", "top": 95200, "bottom": 94100, "from": 1797800400, "label": "Demand 94.1-95.2k", "detail": "Each dip into this band was bought within two bars." },
-    { "kind": "hline", "pane": "oi", "price": 4940000000, "label": "OI floor 4.94B", "detail": "Open interest has not closed below this since the flush." }
-  ],
-  "summary": "BTC is ranging between 94.1k and 98.4k while open interest rebuilds from its floor."
-}
-```
+- `chartId`: the id from `open_chart`
+- `drawings`:
+  - `{"kind": "hline", "price": 98420, "label": "Range high 98.4k", "detail": "Rejected three times since 18 Dec."}`
+  - `{"kind": "zone", "top": 95200, "bottom": 94100, "from": 1797800400, "label": "Demand 94.1-95.2k", "detail": "Each dip into this band was bought within two bars."}`
+  - `{"kind": "hline", "pane": "oi", "price": 4940000000, "label": "OI floor 4.94B", "detail": "Open interest has not closed below this since the flush."}`
+- `summary`: `"BTC is ranging between 94.1k and 98.4k while open interest rebuilds from its floor."`
 
 ## Indicators and patterns
 
