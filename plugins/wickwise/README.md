@@ -34,7 +34,8 @@ Indicators and patterns: `add_indicator`, `update_indicator`, `remove_indicator`
 Stories, comments and replay: `set_story`, `remove_story`, `read_comments`, `answer_comment`,
 `resolve_comment`, `replay`.
 
-Pictures and pages: `take_picture`, `freeze_chart`, `write_page`, `pages`.
+Pictures and pages: `take_picture`, `freeze_chart`, `write_page`, `pages`, and where Wickwise
+hosts pages, `host_page` and `hosted_pages` (with a sign-in).
 
 Footprint and order book: `get_footprint`, `set_book`, `get_book`, `get_book_events`,
 `get_flow`, `set_book_alert`, `remove_book_alert`.
