@@ -3,6 +3,9 @@
 Claude plugins for [Wickwise](https://app.trywickwise.com), AI powered charting for Binance spot
 and USDⓈ-M futures. This repository is a plugin marketplace with one plugin today.
 
+**Not financial advice.** Wickwise and Claude read the market data and mark up the chart; what you
+buy, sell or hold is your own decision.
+
 | Plugin | What it does |
 | --- | --- |
 | [`wickwise`](plugins/wickwise) | The Wickwise MCP server (`https://app.trywickwise.com/mcp`) plus a `/wick` skill that directs how Claude uses its tools |

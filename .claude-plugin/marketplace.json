@@ -9,7 +9,7 @@
     {
       "name": "wickwise",
       "source": "./plugins/wickwise",
-      "description": "Wickwise market data and the shared Wickwise chart, with a skill that guides Claude through reading the market and marking up the chart",
+      "description": "Wickwise market data and the shared Wickwise chart, with a skill that guides Claude through reading the market and marking up the chart. Not financial advice.",
       "category": "finance"
     }
   ]
