@@ -87,7 +87,7 @@ The chart is shared. Claude's drawings are in Claude's ink; the user's drawings 
 ## Indicators and patterns
 
 - When a read needs an indicator, get its numbers with `get_indicator` (CSV, the same arithmetic the chart draws). Never work out RSI, an average or a band from candles yourself.
-- Put it on the chart with `add_indicator` only when it helps the user see the read, or when they ask. Indicators on price (`sma`, `ema`, `vwma`, `vwap`, `bollinger_bands`, `keltner_channel`, `donchian_channel`, `supertrend`, `volume_profile`, `chart_patterns`) draw over the candles; `rsi`, `stochastic_rsi`, `macd`, `atr` and `adx` get a pane of their own. `update_indicator` changes settings or colour, `remove_indicator` takes one off. Their ids are in the chart state.
+- Put it on the chart with `add_indicator` only when it helps the user see the read, or when they ask. Indicators on price (`sma`, `ema`, `vwma`, `vwap`, `bollinger_bands`, `keltner_channel`, `donchian_channel`, `supertrend`, `volume_profile`, `chart_patterns`) draw over the candles; `rsi`, `stochastic_rsi`, `macd`, `awesome_oscillator`, `atr` and `adx` get a pane of their own. `update_indicator` changes settings or colour, `remove_indicator` takes one off. Their ids are in the chart state.
 - For shapes, call `get_patterns`: head and shoulders, double tops and bottoms, triangles, wedges, flags and channels found by fixed rules, each with its status, quality, breakout, target and the price that proves it wrong. Read these instead of naming a shape from the candles. `add_indicator` with `chart_patterns` shows them to the user.
 
 ## Tell a read as a story

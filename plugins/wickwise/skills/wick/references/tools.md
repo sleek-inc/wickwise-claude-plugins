@@ -127,6 +127,7 @@ Indicator kinds and their settings (defaults, ranges):
 | `rsi` | own pane | `value` | `length` 14 |
 | `stochastic_rsi` | own pane | `k`, `d` | `rsi_length` 14, `stoch_length` 14, `k` 3, `d` 3 |
 | `macd` | own pane | `macd`, `signal`, `histogram` | `fast` 12, `slow` 26, `signal` 9 |
+| `awesome_oscillator` | own pane | `value` | `fast` 5, `slow` 34: the fast average of the candles' midpoints minus the slow one. Bars are green when higher than the bar before, red when lower |
 | `atr` | own pane | `value` | `length` 14 |
 | `adx` | own pane | `adx`, `plus`, `minus` | `length` 14, `smoothing` 14 |
 
