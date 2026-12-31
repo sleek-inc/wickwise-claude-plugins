@@ -6,7 +6,7 @@ Shared shapes:
 
 - **Market**: `{ "venue": "binance", "type": "spot" | "usdm", "symbol": "BTCUSDT" }`. The symbol is 2 to 30 uppercase letters or digits.
 - **Interval**: `1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w 1M`.
-- **Time**: unix seconds, integers.
+- **Time**: unix seconds, integers. A time that a tool writes out in words is UTC.
 - **chartId**: the string `open_chart` returned, 1 to 64 characters.
 - **userAsked**: `true` only when the user asked in this chat to change their own drawing. Defaults to `false`.
 

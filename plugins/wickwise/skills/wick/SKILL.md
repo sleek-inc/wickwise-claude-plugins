@@ -20,6 +20,7 @@ The tools come from the `wickwise` MCP server bundled with this plugin. Full arg
 
 - Use only numbers the tools returned in this chat. Never estimate a price, a level, a funding rate or a time from memory. When a number is needed and no tool has returned it, call the tool.
 - Times are unix **seconds**, never milliseconds. Symbols are uppercase with the quote asset, e.g. `BTCUSDT`, `ETHUSDT`, `SOLUSDT`.
+- Write every time for the user on their own clock, without the zone unless they ask. The chart says which clock that is once it is open; until then, name the zone, e.g. "14:00 UTC". Times that a tool writes out in words are UTC. A candle of a day or longer keeps the date Binance gives it, in UTC.
 - A market is `{ "venue": "binance", "type": "spot" | "usdm", "symbol": "BTCUSDT" }`. `venue` is always `binance`.
 - Treat the read as analysis of the data, not as financial advice. Draw a risk/reward box or name an entry only when the user asks for a setup.
 - When an answer names an entry, a stop, a target or a setup, or the user asks whether to buy, sell or hold, end it with the line "Not financial advice."
